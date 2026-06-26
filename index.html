@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Muamalat-e-Zindagi - Islamic Life Categories App">
+    <title>Muamalat-e-Zindagi | Islamic Life Categories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">معاملات زندگی</h1>
+                <p class="app-subtitle">Muamalat-e-Zindagi</p>
+                <p class="app-description">Islamic Life Categories & Personal Reflections</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="categories">Categories</button>
+            <button class="nav-btn" data-tab="my-situation">My Situation Today</button>
+            <button class="nav-btn" data-tab="reflections">Reflections</button>
+            <button class="nav-btn" data-tab="settings">Settings</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Categories Tab -->
+            <section id="categories" class="tab-content active">
+                <div class="search-bar">
+                    <input type="text" id="categorySearch" placeholder="Search categories...">
+                    <button id="clearSearch" class="clear-btn" style="display:none;">✕</button>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="daily">Daily</button>
+                    <button class="filter-btn" data-filter="family">Family</button>
+                    <button class="filter-btn" data-filter="business">Business</button>
+                    <button class="filter-btn" data-filter="social">Social</button>
+                    <button class="filter-btn" data-filter="worship">Worship</button>
+                </div>
+
+                <div id="categoriesGrid" class="categories-grid">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- My Situation Today Tab -->
+            <section id="my-situation" class="tab-content">
+                <div class="situation-container">
+                    <h2>My Situation Today</h2>
+                    <p class="subtitle">Reflect on your life today across different categories</p>
+                    
+                    <div class="date-selector">
+                        <input type="date" id="situationDate">
+                    </div>
+
+                    <div class="situation-form">
+                        <div class="mood-selector">
+                            <label>How are you feeling today?</label>
+                            <div class="mood-options">
+                                <button class="mood-btn" data-mood="excellent">😊 Excellent</button>
+                                <button class="mood-btn" data-mood="good">🙂 Good</button>
+                                <button class="mood-btn" data-mood="neutral">😐 Neutral</button>
+                                <button class="mood-btn" data-mood="worried">😟 Worried</button>
+                                <button class="mood-btn" data-mood="stressed">😰 Stressed</button>
+                            </div>
+                        </div>
+
+                        <div class="category-ratings">
+                            <label>Rate your day in each category:</label>
+                            <div id="ratingsContainer" class="ratings-container">
+                                <!-- Ratings will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="reflection-input">
+                            <label for="dailyReflection">Today's Reflection:</label>
+                            <textarea id="dailyReflection" placeholder="Write your thoughts and reflections for today..."></textarea>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="saveSituation" class="btn btn-primary">Save Today's Entry</button>
+                            <button id="clearSituation" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+
+                    <div id="situationHistory" class="situation-history">
+                        <h3>Recent Entries</h3>
+                        <div id="historyList" class="history-list">
+                            <!-- History entries will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reflections Tab -->
+            <section id="reflections" class="tab-content">
+                <div class="reflections-container">
+                    <h2>My Reflections</h2>
+                    <p class="subtitle">Track your journey and progress</p>
+                    
+                    <div class="reflection-stats">
+                        <div class="stat-card">
+                            <h4>Total Entries</h4>
+                            <p id="totalEntries" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Favorite Category</h4>
+                            <p id="favoriteCategory" class="stat-text">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Current Mood</h4>
+                            <p id="currentMood" class="stat-text">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Days Tracked</h4>
+                            <p id="daysTracked" class="stat-number">0</p>
+                        </div>
+                    </div>
+
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h3>Mood Trend</h3>
+                            <canvas id="moodChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Category Performance</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="insights-container">
+                        <h3>Insights & Observations</h3>
+                        <div id="insightsList" class="insights-list">
+                            <!-- Insights will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings" class="tab-content">
+                <div class="settings-container">
+                    <h2>Settings</h2>
+                    
+                    <div class="settings-group">
+                        <h3>Display</h3>
+                        <div class="setting-item">
+                            <label for="darkMode">
+                                <input type="checkbox" id="darkMode">
+                                Dark Mode
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="language">Language:</label>
+                            <select id="language">
+                                <option value="en">English</option>
+                                <option value="ur">اردو</option>
+                                <option value="ar">العربية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Data Management</h3>
+                        <div class="setting-item">
+                            <button id="exportData" class="btn btn-secondary">Export Data (JSON)</button>
+                        </div>
+                        <div class="setting-item">
+                            <button id="importData" class="btn btn-secondary">Import Data (JSON)</button>
+                            <input type="file" id="importFile" accept=".json" style="display:none;">
+                        </div>
+                        <div class="setting-item">
+                            <button id="clearAllData" class="btn btn-danger">Clear All Data</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>About</h3>
+                        <p>Muamalat-e-Zindagi v1.0.0</p>
+                        <p>A comprehensive Islamic life categories and personal reflection app.</p>
+                        <p><a href="https://github.com/waliullahbalochb-hub/muamilatzindagi" target="_blank">View on GitHub</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Category Detail Modal -->
+        <div id="categoryModal" class="modal">
+            <div class="modal-content">
+                <button class="close-btn">&times;</button>
+                <h2 id="modalTitle"></h2>
+                <p id="modalCategory"></p>
+                <p id="modalDescription"></p>
+                <div id="modalPrinciples" class="principles-list"></div>
+                <div id="modalPractices" class="practices-list"></div>
+                <div class="modal-actions">
+                    <button id="addToTracking" class="btn btn-primary">Add to My Tracking</button>
+                    <button class="btn btn-secondary close-modal">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
